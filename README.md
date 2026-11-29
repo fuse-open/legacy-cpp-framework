@@ -62,22 +62,20 @@ Uno users can use the *Uno Native Build environment* provided by Outracks, conta
 - [CMake]
 - Xcode with most recent iOS SDK
 - Xcode command line tools
-- OS X (>= 10.7)
+- macOS
 
 ### Instructions
 
 1. Open terminal and `cd` to Xli directory
-2. Execute `./build-iOS.sh`
-   * This should produce static libraries located here:
-     - `lib/iOS/Debug-iphoneos/`
-     - `lib/iOS/Debug-iphonesimulator/`
-     - `lib/iOS/Release-iphoneos/`
-     - `lib/iOS/Release-iphonesimulator/`
+2. Execute `make ios`
+   * This should produce static libraries located here, for iOS 13 and later:
+     - `lib/Debug-iphoneos/` and `lib/Release-iphoneos/` (arm64)
+     - `lib/Debug-iphonesimulator/` and `lib/Release-iphonesimulator/` (arm64 and x86_64)
    * Generated Xcode projects located here:
-     - `build/iOS/OS/Xli.xcodeproj`
-     - `build/iOS/SIMULATOR/Xli.xcodeproj`
+     - `build/iOS/OS/uno-base.xcodeproj`
+     - `build/iOS/SIMULATOR/uno-base.xcodeproj`
 
-Specific architectures can be built by providing the `--archs=` option in step 2 (`OS`, `SIMULATOR`).
+Only the device or the simulator can be built with `cmake/cmakemake --platform=iOS --archs=OS` (or `SIMULATOR`).
 
 
 ## <a name="linux"></a>Linux

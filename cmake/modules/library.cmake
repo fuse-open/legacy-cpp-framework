@@ -12,15 +12,15 @@ endif()
 
 if (IOS)
 
-    set(CMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET "7.0" CACHE STRING "Set the minimum deployment target value." FORCE)
+    set(CMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET "13.0" CACHE STRING "Set the minimum deployment target value." FORCE)
 
+    # iOS 13 runs only on arm64 devices; Apple Silicon simulators run arm64 too.
     if (IOS_PLATFORM MATCHES OS)
+        set(CMAKE_OSX_ARCHITECTURES "arm64")
         set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_RELEASE ${LIBRARY_OUTPUT_PATH}/Release-iphoneos)
         set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG ${LIBRARY_OUTPUT_PATH}/Debug-iphoneos)
     elseif (IOS_PLATFORM MATCHES SIMULATOR OR IOS_PLATFORM MATCHES SIMULATOR64)
-        set(CMAKE_OSX_ARCHITECTURES "x86_64;i386")
-        set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=core2")
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=core2")
+        set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
         set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_RELEASE ${LIBRARY_OUTPUT_PATH}/Release-iphonesimulator)
         set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG ${LIBRARY_OUTPUT_PATH}/Debug-iphonesimulator)
     endif()
