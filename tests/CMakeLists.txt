@@ -1,5 +1,5 @@
 project("tests")
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.5)
 include(../cmake/modules/link_project.cmake)
 link_project(${PROJECT_SOURCE_DIR}/..)
 
