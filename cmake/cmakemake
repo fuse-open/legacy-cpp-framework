@@ -157,7 +157,7 @@ if [ -n "$PLATFORM" ]; then
         cmake ../.. -GXcode $CMAKE_ARGS
 
         for cfg in $CONFIGS; do
-            xcodebuild -alltargets -configuration "$cfg"
+            xcodebuild -target ALL_BUILD -configuration "$cfg"
         done
         ;;
     ios)
@@ -172,7 +172,7 @@ if [ -n "$PLATFORM" ]; then
             cmake ../../.. $CMAKE_ARGS -GXcode -DCMAKE_TOOLCHAIN_FILE="$CMAKE_DIR/toolchain/iOS.cmake" -DIOS_PLATFORM="$arch"
 
             for cfg in $CONFIGS; do
-                xcodebuild -alltargets -configuration "$cfg"
+                xcodebuild -target ALL_BUILD -configuration "$cfg"
             done
 
             cd "$PROJECT_DIR"

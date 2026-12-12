@@ -1,5 +1,5 @@
 project("pinvoke")
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.10)
 include(../cmake/modules/library.cmake)
 include(../cmake/modules/link_project.cmake)
 link_project(..)

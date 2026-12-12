@@ -12,7 +12,7 @@ endif()
 
 if (IOS)
 
-    set(CMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET "13.0" CACHE STRING "Set the minimum deployment target value." FORCE)
+    set(CMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET "15.0" CACHE STRING "Set the minimum deployment target value." FORCE)
 
     # iOS 13 runs only on arm64 devices; Apple Silicon simulators run arm64 too.
     if (IOS_PLATFORM MATCHES OS)
@@ -27,10 +27,8 @@ if (IOS)
 
 elseif (OSX)
 
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=core2")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=core2")
-    set(CMAKE_OSX_ARCHITECTURES "x86_64;i386")
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.9")
+    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0")
     set(CMAKE_MACOSX_RPATH 1)
 
 elseif (ANDROID)
