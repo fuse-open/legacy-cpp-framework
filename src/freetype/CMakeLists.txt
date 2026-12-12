@@ -13,7 +13,6 @@ file(COPY ${DIR}/include/freetype DESTINATION ${PROJECT_SOURCE_DIR}/include)
 file(COPY ${DIR}/include/ft2build.h DESTINATION ${PROJECT_SOURCE_DIR}/include)
 add_library(freetype STATIC
     ${DIR}/src/autofit/autofit.c
-    ${DIR}/src/base/ftapi.c
     ${DIR}/src/base/ftbase.c
     ${DIR}/src/base/ftbdf.c
     ${DIR}/src/base/ftbitmap.c
@@ -38,6 +37,7 @@ add_library(freetype STATIC
     ${DIR}/src/cid/type1cid.c
     ${DIR}/src/gxvalid/gxvalid.c
     ${DIR}/src/gzip/ftgzip.c
+    ${DIR}/src/hvf/hvf.c
     ${DIR}/src/lzw/ftlzw.c
     ${DIR}/src/otvalid/otvalid.c
     ${DIR}/src/pcf/pcf.c
@@ -50,9 +50,11 @@ add_library(freetype STATIC
     ${DIR}/src/pshinter/pshinter.c
     ${DIR}/src/psnames/psnames.c
     ${DIR}/src/raster/raster.c
+    ${DIR}/src/sdf/sdf.c
     ${DIR}/src/sfnt/pngshim.c
     ${DIR}/src/sfnt/sfnt.c
     ${DIR}/src/smooth/smooth.c
+    ${DIR}/src/svg/svg.c
     ${DIR}/src/truetype/truetype.c
     ${DIR}/src/type1/type1.c
     ${DIR}/src/type42/t42drivr.c

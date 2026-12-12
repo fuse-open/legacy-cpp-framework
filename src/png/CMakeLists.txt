@@ -13,6 +13,7 @@ file(COPY ${HEADERS} DESTINATION ${PROJECT_SOURCE_DIR}/include)
 add_library(png STATIC
     ${DIR}/arm/arm_init.c
     ${DIR}/arm/filter_neon_intrinsics.c
+    ${DIR}/arm/palette_neon_intrinsics.c
     ${DIR}/arm/filter_neon.S
     ${DIR}/png.c
     ${DIR}/pngerror.c
