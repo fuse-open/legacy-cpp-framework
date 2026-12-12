@@ -13,7 +13,6 @@ file(COPY ${DIR}/include/freetype DESTINATION ${PROJECT_SOURCE_DIR}/include)
 file(COPY ${DIR}/include/ft2build.h DESTINATION ${PROJECT_SOURCE_DIR}/include)
 add_library(freetype STATIC
     ${DIR}/src/autofit/autofit.c
-    ${DIR}/src/base/ftapi.c
     ${DIR}/src/base/ftbase.c
     ${DIR}/src/base/ftbdf.c
     ${DIR}/src/base/ftbitmap.c
