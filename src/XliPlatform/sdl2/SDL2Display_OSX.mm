@@ -4,6 +4,7 @@
 
 #import <Foundation/Foundation.h>
 #import <AppKit/NSScreen.h>
+#import <CoreGraphics/CGDisplayConfiguration.h>
 
 namespace Xli
 {
